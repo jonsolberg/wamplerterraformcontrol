@@ -1,75 +1,39 @@
-# Terraform Control (web+Android)
+# Terraform Control (web)
 
-An editor and preset librarian for the Wampler Terraform modulation pedal, as an **Android app** and a
-**[web editor](https://jonsolberg.github.io/wamplerterraformcontrol/)** that runs in the browser – no install needed.
-The app is written in Kotlin with Jetpack Compose, works on Android 8.0 – 15+ and is a sister app to
-[Iridium Control](https://github.com/jonsolberg/strymoniridiumcontrol).
+An editor and preset library for the Wampler Terraform modulation pedal that runs in the browser, on a computer or an
+Android phone. Nothing to install, and it works offline once you have opened it.
+Sister to [Iridium Control](https://github.com/jonsolberg/strymoniridiumcontrol) and
+[MD-200 Control](https://github.com/jonsolberg/BossMD200-Control).
+
+**[Open the editor](https://jonsolberg.github.io/wamplerterraformcontrol/)**
 
 > Independent hobby project, not affiliated with Wampler Pedals.
 
-**[Open the web editor](https://jonsolberg.github.io/wamplerterraformcontrol/)** ·
-**[Download the Android APK](https://github.com/jonsolberg/wamplerterraformcontrol/releases/latest/download/TerraformControl.apk)** ·
-[all releases](https://github.com/jonsolberg/wamplerterraformcontrol/releases)
-
+<p align="center"><img src="docs/web-editor.webp" width="100%" alt="The editor: the pedal and the preset library"></p>
 <p align="center">
-  <img src="docs/web-editor.webp" width="760" alt="The web editor">
-</p>
-<p align="center">
-  <img src="docs/app-pedal.webp" width="190" alt="App: the pedal and the preset bar">
-  <img src="docs/app-pedal-2.webp" width="190" alt="App: live settings under the pedal">
-  <img src="docs/app-presets.webp" width="190" alt="App: the preset library">
-  <img src="docs/app-settings.webp" width="190" alt="App: MIDI connection and pedal settings">
-</p>
-<p align="center">
-  <img src="docs/app-about.webp" width="190" alt="App: help and About">
-  <img src="docs/web-phone.webp" width="190" alt="The web editor on a phone">
-  <img src="docs/app-landscape.webp" width="390" alt="App: landscape">
+  <img src="docs/phone-pedal.webp" width="30%" alt="On a phone: the pedal">
+  <img src="docs/phone-settings.webp" width="30%" alt="On a phone: settings and MIDI clock">
+  <img src="docs/phone-presets.webp" width="30%" alt="On a phone: the preset library">
 </p>
 
+## What you need
 
-## Download
+- Terraform firmware from October 2023 or newer. Older firmware only reacts to Program Change and tap tempo. Hold
+  BYPASS while powering on to check the version.
+- A USB MIDI interface connected to the pedal's TRS jack (Type A, use the 5-pin adapter that came with the pedal)
+- Chrome, Edge or Opera on a computer, or Chrome on Android with a USB OTG adapter
 
-**[Download the latest APK](https://github.com/jonsolberg/wamplerterraformcontrol/releases/latest/download/TerraformControl.apk)** · [all releases](https://github.com/jonsolberg/wamplerterraformcontrol/releases)
-
-Every push to `main` publishes a new build under Releases.
-
-The app isn't on Google Play, so Android asks before installing it. When you open the APK, allow your browser or
-file manager to **install unknown apps** (Android shows a switch for it), then tap *Install*.
-
-**[Open the web editor](https://jonsolberg.github.io/wamplerterraformcontrol/)** – the same editor in the browser (Chrome, Edge or
-Opera on a computer, or Chrome on Android) over USB MIDI, with all 11 effects, tempo and a preset library. Its backups are the
-same JSON files as the app's. The source is in `web/`.
-
-## Requirements
-
-- **Terraform firmware from October 2023 or newer.** Older firmware only reacts to Program Change
-  and tap tempo, not to the knob CCs. Hold BYPASS while powering on to check the version.
-- A MIDI connection to the pedal's TRS jack (Type A, use the 5-pin adapter that came with the pedal):
-  a class-compliant USB MIDI interface on a USB-C OTG adapter, or a Bluetooth LE MIDI adapter.
-  The Terraform has MIDI in/thru only, no MIDI out and no USB, so the app can't read the pedal's
-  knobs; it shows what it last sent.
+The Terraform only receives MIDI, so the editor can't read the pedal's knobs; it shows what it last sent.
+On a phone, choose *Add to Home screen* in the browser menu to use it like an app.
 
 ## Features
 
-- **Pedal-style editor** laid out like the pedal: effect dial with its 11 LEDs (tap or drag towards
-  an effect), RATE, DEPTH, BLEND, VARIABLE and VOLUME knobs, the PRE/POST – NORMAL toggle,
-  BYPASS and TAP TEMPO footswitches and the PRESET / SAVE button with its LEDs.
-  Drag a knob up/right to turn it, double-tap to centre it.
-- **Knob guide** shows what each knob does on the selected effect, with real units where the
-  MIDI chart gives them (volume in dB, tremolo phase in degrees, harmonic-tremolo crossover in Hz,
-  dry/wet split).
-- **Live edit**: phaser feedback (script/block/beyond), rotary slow/fast, routing, all 15 tap
-  subdivisions (8 of them are MIDI-only), tempo in BPM, and an on-screen expression pedal.
-- **Tap tempo** from the app, with the TAP LED flashing in time; on Rotary it ramps the speed.
-- **MIDI clock** generator so the modulation can follow a tempo.
-- **128-slot preset library** with sync status: green = saved in the pedal (recalled by Program
-  Change), amber = only in the app (sent as CCs). Copy, rename, clear, import/export as JSON.
-- **Guided save into the pedal**: the Terraform can't enter save mode over MIDI, so the app sends the
-  sound, asks you to hold PRESET / SAVE, sends the Program Change for the slot, and asks you to
-  confirm on the pedal.
-- **Backup** of every preset and the settings in one JSON file. Remembers and auto-connects the last device.
-- MIDI monitor.
-- **About tab** – help, copyright, links and the Ko-fi support link.
+- Laid out like the pedal: effect dial, RATE, DEPTH, BLEND, VARIABLE and VOLUME, routing, footswitches and LEDs
+- All 11 effects, with the knobs explained for each, plus phaser feedback and rotary speed
+- Tempo in BPM, tap tempo, all 15 subdivisions, expression and MIDI clock
+- 128-slot preset library: green is stored in the pedal, amber only in the editor
+- Guided save into the pedal, since it can't enter save mode over MIDI
+- Import, export and backup
 
 ## MIDI used
 
@@ -89,17 +53,6 @@ From Wampler's *Terraform User Guide Addendum 1* (October 2023).
 
 Effect numbers: 0 Auto Wah, 1 Envelope Filter, 2 Flanger, 3 Phaser, 4 Uni-Vibe, 5 Rotary,
 6 Auto Swell, 7 Tremolo, 8 Harmonic Tremolo, 9 Chorus, 10 Dimension.
-
-## Building
-
-GitHub Actions builds a release APK on every push to `main` (download it from the
-run's artifacts) and attaches it to a GitHub release when a `v*` tag is pushed.
-
-Release builds are signed with the key in these repository secrets: `SIGNING_KEYSTORE_B64`
-(base64 of the .jks), `SIGNING_STORE_PASSWORD`, `SIGNING_KEY_ALIAS`, `SIGNING_KEY_PASSWORD`.
-Without them the APK is debug-signed.
-
-Locally: `./gradlew assembleRelease` (JDK 17, Android SDK 35).
 
 ## Support
 

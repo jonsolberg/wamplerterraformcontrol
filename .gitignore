@@ -1,9 +1,2 @@
-.gradle/
-build/
-local.properties
-.idea/
-*.iml
 .DS_Store
-captures/
-*.jks
-*.keystore
+__pycache__/
