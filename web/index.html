@@ -6,6 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Terraform Control – web editor for the Wampler Terraform</title>
 <meta name="description" content="Edit the Wampler Terraform in the browser over USB MIDI: all 11 effects, knobs, tempo and a 128-slot preset library.">
+<link rel="icon" href="img/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e2a5e">
 <style>
 :root{--bg:#f4f2ee;--card:#fff;--ink:#1f2328;--muted:#6b6f76;--line:#e2ded6;--accent:#d9572b;--good:#2e8b57;--amber:#c8860b;
   --panel:#1d2026;--panel2:#2a2e36;--knob:#d7d9dd;--led:#ff4b3a}
@@ -33,7 +36,7 @@ select,input[type=text],input[type=number]{border:1px solid var(--line);backgrou
 @media (prefers-color-scheme:dark){.notice{background:#2c2413;color:#f0d49a;border-color:#5a4718}}
 .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px}
 @media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
-/* ---- realistic pedal parts (same look as the Android app) ---- */
+/* ---- realistic pedal parts (like the real pedal) ---- */
 .pd{position:relative;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent;--k:clamp(50px,12vw,70px);--fs:clamp(54px,12vw,66px)}
 .pd *{box-sizing:border-box}
 .pd i{display:block;font-style:normal}
@@ -152,7 +155,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin:20px 0}
   <span class="grow"></span>
   <button class="primary" id="btnConnect">Connect pedal</button>
   <div class="sub">Edit the Wampler Terraform over USB MIDI – all 11 effects, the knobs, tempo and a 128-slot preset library.
-    Also as an <a href="https://github.com/jonsolberg/wamplerterraformcontrol/releases/latest/download/TerraformControl.apk">Android app</a>.</div>
+    On a phone, add it to the home screen to use it like an app.</div>
 </header>
 
 <div class="notice" id="noMidi"><b>This browser can't talk to MIDI devices.</b> Use Chrome, Edge or Opera on a computer,
@@ -200,6 +203,10 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin:20px 0}
     <div class="lbl">Routing</div><div class="chips" id="chRoute"></div>
     <div class="desc">Pre/post splits the effects around your amp's drive (mono). Normal is stereo.</div>
     <div class="lbl">Expression</div><input type="range" id="expr" min="0" max="127" value="0" style="width:100%">
+    <div class="lbl">MIDI clock</div>
+    <div class="row"><input type="number" id="clkBpm" min="40" max="300" style="width:80px" aria-label="Clock tempo in BPM"> BPM <button id="clk">Start clock</button>
+      <label><input type="checkbox" id="clkFollow"> Pedal follows MIDI clock</label></div>
+    <div class="desc">Locks the modulation to a tempo. Starting the clock also tells the pedal to follow it.</div>
   </div>
 </div>
 
@@ -220,12 +227,12 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin:20px 0}
       <button id="btnExport">Export backup</button>
       <button id="btnImport">Import</button><input type="file" id="fileImport" accept=".json,application/json" hidden>
     </div>
-    <div class="desc">Backups are the same JSON files as the Android app's <i>Settings → Backup</i>.</div>
+    <div class="desc">The backup has all your presets and settings, so you can move them to another computer or phone.</div>
   </div>
 
   <div class="card">
     <h2>About</h2>
-    <div>Terraform Control · © 2026 Jon Solberg · free and open source (GNU GPL v3).</div>
+    <div>Terraform Control <span id="version"></span> · © 2026 Jon Solberg · free and open source (GNU GPL v3).</div>
     <div class="desc">An independent project, not affiliated with Wampler Pedals. Settings and presets are kept in this browser.</div>
     <div class="row" style="margin-top:10px">
       <a href="https://jonsolberg.se:8080/">jonsolberg.se – more apps and games</a> ·
@@ -237,7 +244,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin:20px 0}
 </div>
 </div>
 
-<footer>Works in Chrome, Edge and Opera, and in Chrome on Android. Needs the Terraform firmware with MIDI CC support (October 2023 or newer).</footer>
+<footer>Works in Chrome, Edge and Opera, and in Chrome on Android. Works offline once you have opened it. Needs the Terraform firmware with MIDI CC support (October 2023 or newer).</footer>
 </div>
 
 <dialog id="dlg"><form method="dialog">
@@ -247,10 +254,11 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin:20px 0}
 
 <script>
 'use strict';
+const VERSION = '1.1.0';
 const $ = id => document.getElementById(id);
-/* ---------------------------------------------------------------- pedal model (as the app) */
+/* ---------------------------------------------------------------- pedal model */
 const CC = { BYPASS: 1, PROGRAM: 2, RATE: 3, DEPTH: 4, VARIABLE: 5, BLEND: 6, VOLUME: 7, PHASER_FB: 8, ROTARY: 9, SUB: 11,
-  MS_HIGH: 12, MS_LOW: 13, TAP: 81, ROUTING: 85, EXPRESSION: 100 };
+  MS_HIGH: 12, MS_LOW: 13, TAP: 81, ROUTING: 85, CLOCK: 99, EXPRESSION: 100 };
 const FX = [
   ['Auto Wah', 'A.WAH', 'LFO speed', 'Filter range', 'Q (resonance)', 'Mix', 'mix'],
   ['Envelope Filter', 'ENVE', 'Attack / release', 'Sensitivity', 'Q (resonance)', 'Mix', 'mix'],
@@ -331,6 +339,28 @@ function cc(n, v) { if (send([0xB0 | channel, n, v])) log(`→ ch${channel + 1} 
 function program(n) { if (send([0xC0 | channel, n])) log(`→ ch${channel + 1} PC ${n}`); }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function sendAll(s = sound) { for (const [c, v] of ccList(s)) { cc(c, v); await sleep(12); } }
+let clkBpm = Math.max(40, Math.min(300, +LS.get('clockBpm', 120) || 120)), clkFollow = !!LS.get('followClock', false);
+/* ---- MIDI clock: 24 pulses per quarter note ----
+   Pulses are handed to the browser a little ahead with exact times, so they stay even when the page is busy.
+   A worker keeps the time, because browsers slow down the timers of pages in the background. */
+const clock = { on: false, port: null, next: 0, worker: null,
+  start(port) {
+    if (this.on || !port) return;
+    this.worker = this.worker || new Worker(URL.createObjectURL(new Blob(['let t;onmessage=e=>{clearInterval(t);if(e.data)t=setInterval(()=>postMessage(0),25)}'])));
+    this.worker.onmessage = () => this.fill();
+    this.on = true; this.port = port; this.next = performance.now() + 30; this.send(0xFA, this.next); this.fill(); this.worker.postMessage(1);
+  },
+  send(b, at) { try { this.port.send([b], at); } catch (e) { this.on = false; this.worker.postMessage(0); showClock(); } },   // unplugged
+  fill() {
+    const now = performance.now(); if (this.next < now - 500) this.next = now;   // after sleep: carry on, don't catch up
+    while (this.on && this.next < now + 120) { this.send(0xF8, this.next); this.next += 2500 / clockBpm(); }
+  },
+  stop() { if (!this.on) return; this.on = false; this.worker.postMessage(0); try { this.port.send([0xFC], this.next); } catch (e) { /* unplugged */ } }
+};
+const clockBpm = () => clkBpm;
+function showClock() { $('clk').textContent = clock.on ? 'Stop clock' : 'Start clock'; $('clk').disabled = !out && !clock.on; $('clk').classList.toggle('primary', clock.on); $('clkFollow').checked = clkFollow; }
+function followClock(on) { clkFollow = on; LS.set('followClock', on); cc(CC.CLOCK, on ? 127 : 0); showClock(); }
+
 async function connect() {
   if (!navigator.requestMIDIAccess) return;
   try { access = await navigator.requestMIDIAccess({ sysex: false }); } catch (e) { alert('The browser did not allow MIDI access: ' + e.message); return; }
@@ -347,18 +377,18 @@ function fillPorts() {
 }
 function usePorts() {
   if (inp) inp.onmidimessage = null;
-  out = access.outputs.get($('selOut').value) || null; inp = access.inputs.get($('selIn').value) || null;
+  const was = out; out = access.outputs.get($('selOut').value) || null; if (out !== was) clock.stop(); inp = access.inputs.get($('selIn').value) || null;
   if (inp) inp.onmidimessage = e => { const [st, a, b] = e.data; if ((st & 0xF0) === 0xB0) log(`← CC ${a} = ${b}`); else if ((st & 0xF0) === 0xC0) log(`← PC ${a}`); };
   $('status').classList.toggle('on', !!out);
   $('statusText').textContent = out ? 'Connected: ' + out.name : 'No MIDI output';
-  $('btnConnect').textContent = out ? 'Refresh' : 'Connect pedal';
+  $('btnConnect').textContent = out ? 'Refresh' : 'Connect pedal'; showClock();
 }
 
 /* ---------------------------------------------------------------- controls */
 const KNOBS = [[2, 'rate', CC.RATE], [3, 'depth', CC.DEPTH], [4, 'variable', CC.VARIABLE], [5, 'blend', CC.BLEND], [-1, 'volume', CC.VOLUME]];
-/* ---- realistic pedal parts (same look as the Android app) ---- */
+/* ---- realistic pedal parts (like the real pedal) ---- */
 const ART = {
-  /** knob art; v 0..127. Angle as in the app: 120° + 300°·v/127, clockwise from the right. */
+  /** knob art; v 0..127. Angle: 120° + 300°·v/127, clockwise from the right. */
   knob(v, black, angle) {
     const a = angle ?? 120 + 300 * v / 127;
     return black
@@ -530,7 +560,7 @@ async function store() {
   if (r !== 'ok') return;
   presets[cur] = { n: cur, name: $('nm').value.trim(), sound, sync: 'EDITED' }; savePresets(); render();
 }
-/** The Terraform can't enter save mode over MIDI, so saving is guided, as in the app. */
+/** The Terraform can't enter save mode over MIDI, so saving is guided. */
 async function saveToPedal() {
   const p = presets[cur];
   if (!out) return alert('Connect the pedal first.');
@@ -545,7 +575,7 @@ async function saveToPedal() {
   presets[cur] = Object.assign({}, p, { sync: 'SYNCED' }); savePresets(); render(); log(`Preset ${num(cur)} saved in the pedal`);
 }
 function exportBackup() {
-  const data = { app: 'Terraform Control', type: 'backup', version: 1, device: 'terraform', settings: { channel },
+  const data = { app: 'Terraform Control', type: 'backup', version: 1, device: 'terraform', settings: { channel, followClock: clkFollow, clockBpm: clkBpm },
     presets: presets.filter(p => p.sound || p.name).map(p => ({ number: p.n, name: p.name, sync: p.sync, sound: p.sound ? toJson(p.sound) : undefined })) };
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
@@ -562,6 +592,8 @@ async function importFile(f) {
       if (n < 0 || n >= PRESETS) return;
       presets[n] = { n, name: o.name || '', sound: fromJson(o.sound), sync: root.type === 'backup' && o.sync === 'SYNCED' ? 'SYNCED' : 'EDITED' }; k++;
     });
+    const st = root.type === 'backup' && root.settings || {};
+    if (st.clockBpm >= 40 && st.clockBpm <= 300) { clkBpm = Math.round(st.clockBpm); LS.set('clockBpm', clkBpm); $('clkBpm').value = clkBpm; }
     savePresets(); render(); alert(`Imported ${k} preset${k === 1 ? '' : 's'}.`);
   } catch (e) { alert('Could not read the file: ' + e.message); }
 }
@@ -612,6 +644,11 @@ $('fsTap').onclick = tap;
 $('btnBpm').onclick = () => setBpm(+$('bpm').value || 120);
 $('btnClearTempo').onclick = () => { sound = Object.assign({}, sound, { tempoMs: null }); cc(CC.RATE, sound.rate); keep(); render(); };
 $('expr').oninput = e => { const v = +e.target.value; if (v !== expr) { expr = v; cc(CC.EXPRESSION, v); } };
+$('clkBpm').value = clkBpm; $('clkBpm').oninput = e => { const v = Math.round(+e.target.value); if (v >= 40 && v <= 300) { clkBpm = v; LS.set('clockBpm', v); } };
+$('clkBpm').onchange = e => { e.target.value = clkBpm = Math.max(40, Math.min(300, Math.round(+e.target.value) || clkBpm)); LS.set('clockBpm', clkBpm); };
+$('clk').onclick = () => { if (clock.on) clock.stop(); else { if (!clkFollow) followClock(true); clock.start(out); } log(clock.on ? `→ MIDI clock, ${clkBpm} BPM` : '→ MIDI clock stopped'); showClock(); };
+$('clkFollow').onchange = e => followClock(e.target.checked);
+addEventListener('pagehide', () => clock.stop());
 $('btnPrev').onclick = () => select((cur + PRESETS - 1) % PRESETS); $('btnNext').onclick = () => select((cur + 1) % PRESETS);
 $('btnStore').onclick = store; $('btnSave').onclick = saveToPedal; $('btnSend').onclick = () => sendAll();
 $('btnExport').onclick = exportBackup;
@@ -619,9 +656,12 @@ $('btnImport').onclick = () => $('fileImport').click();
 $('fileImport').onchange = e => { if (e.target.files[0]) importFile(e.target.files[0]); e.target.value = ''; };
 $('plist').onclick = e => { const r = e.target.closest('.pr'); if (r) select(+r.dataset.n); };
 if (!navigator.requestMIDIAccess) { $('noMidi').classList.add('show'); $('btnConnect').disabled = true; }
+$('version').textContent = VERSION; showClock();
 buildKnobs(); render();
 addEventListener('resize', () => render());
 window.__terra = { get sound() { return sound; }, presets, select, ccList };   // for tests
+/* works offline once it has been opened */
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
 </html>
