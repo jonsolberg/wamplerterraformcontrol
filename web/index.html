@@ -116,16 +116,24 @@ select,input[type=text],input[type=number]{border:1px solid var(--line);backgrou
   color:#1b2a6a;white-space:nowrap;font-family:"Arial Black","Segoe UI Black","Helvetica Neue",system-ui,sans-serif;text-shadow:0 .15cqw 0 rgba(255,255,255,.25)}
 .tfsub{position:absolute;left:50%;top:73.1%;transform:translate(-50%,-50%);font-weight:700;font-size:max(7px,3.1cqw);letter-spacing:.62em;padding-left:.62em;
   text-transform:uppercase;color:#1b2a6a;white-space:nowrap;font-family:"Segoe UI","Helvetica Neue",system-ui,sans-serif}
-/* footswitch seen from above: chrome hex nut, dark polished cap in a chrome ring */
+/* footswitch seen from above, like the photo: round nickel washer, hex nut, the switch's stepped collar, matte black cap.
+   The cap sits a little down-left of the nut because the photo looks at the tall switch slightly from the side. */
 .pd .rfs{position:absolute;width:var(--fs);height:var(--fs);transform:translate(-50%,-50%)}
-.rfs .sh{inset:4%;background:rgba(10,25,50,.55);transform:translate(4%,7%);filter:blur(.8cqw);border-radius:30%}
-.rfs .hex{inset:0;border-radius:0;clip-path:polygon(25% 6.7%,75% 6.7%,100% 50%,75% 93.3%,25% 93.3%,0 50%);
-  background:linear-gradient(150deg,#f1f2ee,#b9b6ad 25%,#e7e5df 45%,#8e8b84 70%,#c9c6bf)}
-.rfs .hex2{inset:7%;border-radius:0;clip-path:polygon(25% 6.7%,75% 6.7%,100% 50%,75% 93.3%,25% 93.3%,0 50%);
-  background:linear-gradient(330deg,#ebe9e3,#a29f97 40%,#d9d6cf 65%,#7f7c75)}
-.rfs .c1{inset:17%;background:conic-gradient(from 200deg,#cfccc4,#f7f6f2,#8d8a83,#e9e7e1,#a6a39b,#f7f6f2,#cfccc4);box-shadow:0 .3cqw .6cqw rgba(0,0,0,.5)}
-.rfs .c2{inset:25%;background:radial-gradient(circle at 38% 32%,#6d6f73,#2a2b2e 45%,#121314 80%);box-shadow:inset 0 0 0 .25cqw rgba(0,0,0,.6),inset 0 .5cqw .8cqw rgba(255,255,255,.12)}
-.rfs:active .c1,.rfs:active .c2,.rfs.down .c1,.rfs.down .c2{transform:scale(.94)}
+.rfs .sh{inset:2%;background:rgba(10,25,50,.5);transform:translate(3%,6%);filter:blur(.7cqw)}
+.rfs .wash{inset:0;background:radial-gradient(circle,transparent 86%,rgba(0,0,0,.35) 99%),
+  conic-gradient(from 210deg,#efe9dc,#a39b8b 18%,#d9d2c3 34%,#7f786a 52%,#c8c0af 70%,#9b9383 86%,#efe9dc)}
+.rfs .hex{inset:1.5%;border-radius:0;transform:rotate(-14deg);clip-path:polygon(50% 0,93.3% 25%,93.3% 75%,50% 100%,6.7% 75%,6.7% 25%);
+  background:linear-gradient(200deg,#d6cebd,#8c8474 35%,#bfb7a6 55%,#6c6557 80%,#a9a190)}
+.rfs .hex2{inset:5%;border-radius:0;transform:rotate(-14deg);clip-path:polygon(50% 0,93.3% 25%,93.3% 75%,50% 100%,6.7% 75%,6.7% 25%);
+  background:linear-gradient(20deg,#cfc7b6,#958d7d 40%,#b8b09f 70%,#80796b)}
+.rfs .c1{inset:11%;transform:translate(-2%,3%);box-shadow:0 0 0 .15cqw rgba(60,55,45,.6);
+  background:radial-gradient(circle,#c9c0ae 0 68%,#5d574b 72%,#f3ede1 77%,#c2baa8 84%,#8a8272 92%,#4f4a40 99%)}
+.rfs .c2{inset:16%;transform:translate(-4%,5.5%);box-shadow:0 0 0 .15cqw rgba(60,55,45,.6);
+  background:radial-gradient(circle,#beb5a3 0 72%,#544e44 78%,#f0eadd 84%,#b3ab99 92%,#6b6457 99%)}
+.rfs .cap{inset:20%;transform:translate(-6%,8%);box-shadow:0 0 0 .25cqw #2a2723,0 .3cqw .6cqw rgba(0,0,0,.5);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 40% 30%,#4a4a49,#2b2b2b 55%,#1d1d1d)}
+.rfs:active .cap,.rfs.down .cap{transform:translate(-5%,7%) scale(.95);filter:brightness(.85)}
 /* clear 5 mm LEDs */
 .pd .rled.tf{position:absolute;transform:translate(-50%,-50%);width:4.6cqw;height:4.6cqw}
 .pd .rled.tf::after{inset:0;border-radius:50%;
@@ -133,6 +141,14 @@ select,input[type=text],input[type=number]{border:1px solid var(--line);backgrou
   box-shadow:0 .3cqw .5cqw rgba(0,0,0,.35)}
 .pd .rled.tf.on::after{background:radial-gradient(circle at 42% 36%,#fff 0 16%,var(--c) 55%,color-mix(in srgb,var(--c) 70%,#000) 78%,transparent 80%),radial-gradient(circle,#d8dbde 0 82%,#5b6068 84% 92%,transparent 94%);
   box-shadow:0 0 2cqw .9cqw color-mix(in srgb,var(--c) 70%,transparent)}
+/* the LEDs sit in a shallow round dimple pressed into the enclosure */
+#ledOn,#ledTap{width:7.6cqw!important;height:7.6cqw!important;border-radius:50%;
+  background:radial-gradient(circle at 60% 65%,rgba(255,255,255,.28),rgba(255,255,255,.08) 55%,rgba(30,55,95,.12));
+  box-shadow:inset .45cqw .55cqw .7cqw rgba(15,35,75,.42),inset -.35cqw -.45cqw .5cqw rgba(255,255,255,.55),0 0 0 .12cqw rgba(255,255,255,.25)}
+#ledOn::after,#ledTap::after{inset:23%;background:radial-gradient(circle at 40% 32%,#fff 0 10%,#f1efea 24%,#dcd8cf 55%,#bdb8ad 80%,#17191d 83% 94%,transparent 96%);
+  box-shadow:0 .2cqw .3cqw rgba(0,0,0,.3)}
+#ledOn.on::after,#ledTap.on::after{background:radial-gradient(circle at 40% 32%,#fff 0 14%,var(--c) 55%,color-mix(in srgb,var(--c) 70%,#000) 80%,#17191d 83% 94%,transparent 96%);
+  box-shadow:0 0 1.2cqw .35cqw color-mix(in srgb,var(--c) 65%,transparent)}
 #fxSel .rled.tf{width:2.4cqw;height:2.4cqw;pointer-events:none}
 #fxSel .rled.tf::after{background:radial-gradient(circle at 42% 36%,#fffdf2 0 12%,#e3dcc6 35%,#a89f88 72%,transparent 75%),radial-gradient(circle,#59606b 0 88%,transparent 92%)}
 #fxSel .rled.tf.on::after{background:radial-gradient(circle at 42% 36%,#fff 0 18%,var(--c) 58%,transparent 75%),radial-gradient(circle,#59606b 0 88%,transparent 92%)}
@@ -216,9 +232,9 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin:20px 0}
     <div id="presetLeds"></div>
     <button class="pbtn" id="btnPreset" title="Tap: next preset · hold: store"></button>
     <span class="tft s c ink" style="left:50.2%;top:92%">PRESET / SAVE</span>
-    <button class="rfs" id="fsOn" title="Bypass" style="left:15%;top:85%"><i class="sh"></i><i class="hex"></i><i class="hex2"></i><i class="c1"></i><i class="c2"></i></button>
+    <button class="rfs" id="fsOn" title="Bypass" style="left:15%;top:85%"><i class="sh"></i><i class="wash"></i><i class="hex"></i><i class="hex2"></i><i class="c1"></i><i class="c2"></i><i class="cap"></i></button>
     <div class="rled tf" id="ledOn" style="left:26.2%;top:84.6%"></div><span class="tft m c ink" style="left:26.2%;top:92.4%">BYPASS</span>
-    <button class="rfs" id="fsTap" title="Tap tempo" style="left:85.3%;top:85%"><i class="sh"></i><i class="hex"></i><i class="hex2"></i><i class="c1"></i><i class="c2"></i></button>
+    <button class="rfs" id="fsTap" title="Tap tempo" style="left:85.3%;top:85%"><i class="sh"></i><i class="wash"></i><i class="hex"></i><i class="hex2"></i><i class="c1"></i><i class="c2"></i><i class="cap"></i></button>
     <div class="rled tf" id="ledTap" style="left:73.5%;top:84.6%"></div><span class="tft m c ink" style="left:73.5%;top:92.4%">TAP TEMPO</span>
   </div>
 
@@ -283,7 +299,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin:20px 0}
 
 <script>
 'use strict';
-const VERSION = '1.2.1';
+const VERSION = '1.2.2';
 const $ = id => document.getElementById(id);
 /* ---------------------------------------------------------------- pedal model */
 const CC = { BYPASS: 1, PROGRAM: 2, RATE: 3, DEPTH: 4, VARIABLE: 5, BLEND: 6, VOLUME: 7, PHASER_FB: 8, ROTARY: 9, SUB: 11,
