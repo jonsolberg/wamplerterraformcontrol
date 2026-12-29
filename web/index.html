@@ -85,66 +85,72 @@ select,input[type=text],input[type=number]{border:1px solid var(--line);backgrou
 .tgl{display:flex;flex-direction:column;justify-content:space-evenly;font:11px/13px system-ui,sans-serif}
 .tgl span{cursor:pointer;opacity:.62}
 .tgl span.on{opacity:1;font-weight:700}
-/* Terraform face: drawn to the proportions of the real pedal (top view, 500 × 407). Positions in % / cqw. */
-.pedal.pd{container-type:inline-size;aspect-ratio:500/407;border-radius:2.2cqw;overflow:hidden;color:#d9e0f1;
-  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 -1px 0 rgba(0,0,0,.25) inset,0 14px 30px rgba(0,0,0,.35);
-  background:linear-gradient(172deg,#aec3d6,#98b0c7 55%,#8ba4bd);--k:11.2cqw;--fs:12cqw;font-family:"Arial Rounded MT Bold","Nunito","Segoe UI",system-ui,sans-serif}
-.pd .at{position:absolute;transform:translate(-50%,-50%)}
+/* Terraform face, measured from Wampler's top-view photo (500 × 407 units). x in %, sizes in cqw (1cqw = 5 units). */
+.pedal.pd{container-type:inline-size;aspect-ratio:500/407;border-radius:1.6cqw;overflow:hidden;color:#a9bddc;--k:10.6cqw;--fs:13.4cqw;
+  font-family:"Arial Rounded MT Bold","Varela Round","Nunito","Segoe UI",system-ui,sans-serif;
+  background:radial-gradient(ellipse 80% 60% at 30% 20%,rgba(255,255,255,.18),transparent 70%),linear-gradient(168deg,#a9c6de,#97b9d6 40%,#86abcb 75%,#7ba1c2);
+  box-shadow:inset 0 .25cqw 0 rgba(255,255,255,.55),inset 0 -.4cqw .6cqw rgba(20,40,70,.25),inset .3cqw 0 .4cqw rgba(255,255,255,.2),0 2cqw 4cqw rgba(0,0,0,.35)}
 .tfterrain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .tfnavy{position:absolute;inset:0;pointer-events:none;
-  clip-path:polygon(0 0,100% 0,100% 41.2%,87.6% 41.2%,87.6% 46%,12.4% 46%,12.4% 41.2%,0 41.2%);
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    linear-gradient(176deg,#3a4486,#303a77 60%,#2b346c)}
-.tft{position:absolute;font-weight:700;white-space:nowrap;line-height:1.05;pointer-events:none}
-.tft.s{font-size:max(6px,1.55cqw);letter-spacing:.04em}
-.tft.m{font-size:max(7.5px,2.3cqw);letter-spacing:.04em}
-.tft.body{color:#34407c}
+  clip-path:polygon(0 8.3%,100% 8.3%,100% 42.6%,90.7% 42.6%,90.7% 46.3%,9.3% 46.3%,9.3% 42.6%,0 42.6%);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .75 0 0 0 0 .8 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 70% 90% at 35% 10%,rgba(120,140,220,.22),transparent 70%),linear-gradient(178deg,#2c3b8e,#26347f 55%,#202c6f)}
+.tft{position:absolute;font-weight:700;white-space:nowrap;line-height:1.08;pointer-events:none;letter-spacing:.03em}
+.tft.s{font-size:max(5.5px,1.5cqw)}.tft.xs{font-size:max(5px,1.15cqw)}
+.tft.m{font-size:max(7px,2.35cqw)}
+.tft.ink{color:#1d2c6e}
 .tft.l{transform:translate(0,-50%)}.tft.r{transform:translate(-100%,-50%);text-align:right}.tft.c{transform:translate(-50%,-50%);text-align:center}
 .pd .knob{position:absolute;transform:translate(-50%,calc(var(--k) / -2))}
-.pd .knob b{margin-top:2.6cqw;font-weight:700;font-size:max(7.5px,2.3cqw);letter-spacing:.04em;color:#d9e0f1}
-.knob.big b{display:none}
-#fxSel{position:absolute;left:17.6%;top:17%;width:27cqw;height:27cqw;transform:translate(-50%,-50%);cursor:pointer;touch-action:none;border-radius:50%}
-#fxSel .lt{position:absolute;font-weight:700;font-size:max(6px,1.85cqw);letter-spacing:.03em;color:#d9e0f1;white-space:nowrap;pointer-events:none}
-#fxSel .lt.on{color:#fff;text-shadow:0 0 6px rgba(120,170,255,.9)}
-#fxSel .rled{position:absolute;width:2.7cqw;height:2.7cqw;transform:translate(-50%,-50%);pointer-events:none}
+.pd .knob b{margin-top:2.1cqw;font-weight:700;font-size:max(7px,2.35cqw);letter-spacing:.03em;color:#a9bddc}
+#fxSel{position:absolute;left:17.4%;top:21.1%;width:30cqw;height:30cqw;transform:translate(-50%,-50%);cursor:pointer;touch-action:none;border-radius:50%}
+#fxSel .lt{position:absolute;font-weight:700;font-size:max(5.5px,1.6cqw);letter-spacing:.03em;color:#a9bddc;white-space:nowrap;pointer-events:none}
+#fxSel .lt.ink{color:#1d2c6e}
+#fxSel .lt.on{color:#e8f0ff;text-shadow:0 0 .8cqw rgba(110,170,255,.95)}
+#fxSel .lt.ink.on{color:#1d2c6e;text-shadow:0 0 .8cqw rgba(110,170,255,.95)}
 #fxSel .rk{pointer-events:none}
-#route{position:absolute;left:50%;top:0;width:15cqw;height:11.5cqw;transform:translateX(-50%);cursor:pointer;display:flex;flex-direction:column;align-items:center;padding-top:1.3cqw}
-#route span{font-weight:700;font-size:max(6px,1.55cqw);line-height:1.15;letter-spacing:.04em;opacity:.5}
+#route{position:absolute;left:50.4%;top:1%;width:13cqw;height:12.6cqw;transform:translateX(-50%);cursor:pointer;display:flex;flex-direction:column;align-items:center}
+#route span{font-weight:700;font-size:max(5.5px,1.3cqw);line-height:1.2;letter-spacing:.03em;color:#1d2c6e;opacity:.55}
 #route span.on{opacity:1}
-#routeT{margin-top:.6cqw}
-.tfname{position:absolute;left:50%;top:65%;transform:translate(-50%,-50%);font-weight:900;font-size:6.6cqw;letter-spacing:.02em;
-  color:#3a4685;white-space:nowrap;text-shadow:0 .25cqw 0 rgba(255,255,255,.35);font-family:"Arial Black","Segoe UI Black",system-ui,sans-serif}
-.tfsub{position:absolute;left:50%;top:73%;transform:translate(-50%,-50%);font-weight:700;font-size:max(8px,2.7cqw);letter-spacing:.55em;text-transform:uppercase;
-  padding-left:.55em;color:#3a4685;white-space:nowrap}
+#routeT{margin-top:1.5cqw}
+.tfname{position:absolute;left:50%;top:66.3%;transform:translate(-50%,-50%) scaleX(1.18);font-weight:900;font-size:6.4cqw;line-height:1;letter-spacing:-.01em;
+  color:#1b2a6a;white-space:nowrap;font-family:"Arial Black","Segoe UI Black","Helvetica Neue",system-ui,sans-serif;text-shadow:0 .15cqw 0 rgba(255,255,255,.25)}
+.tfsub{position:absolute;left:50%;top:73.1%;transform:translate(-50%,-50%);font-weight:700;font-size:max(7px,3.1cqw);letter-spacing:.62em;padding-left:.62em;
+  text-transform:uppercase;color:#1b2a6a;white-space:nowrap;font-family:"Segoe UI","Helvetica Neue",system-ui,sans-serif}
+/* footswitch seen from above: chrome hex nut, dark polished cap in a chrome ring */
 .pd .rfs{position:absolute;width:var(--fs);height:var(--fs);transform:translate(-50%,-50%)}
+.rfs .sh{inset:4%;background:rgba(10,25,50,.55);transform:translate(4%,7%);filter:blur(.8cqw);border-radius:30%}
 .rfs .hex{inset:0;border-radius:0;clip-path:polygon(25% 6.7%,75% 6.7%,100% 50%,75% 93.3%,25% 93.3%,0 50%);
-  background:linear-gradient(135deg,#dfe2e5,#9a9fa6 30%,#d3d6da 52%,#767b82 78%,#c2c6ca)}
-.rfs .hex2{inset:5%;border-radius:0;clip-path:polygon(25% 6.7%,75% 6.7%,100% 50%,75% 93.3%,25% 93.3%,0 50%);
-  background:linear-gradient(315deg,#f0f1f3,#9da2a8 35%,#e2e4e7 60%,#8a8f96)}
-.rfs .c1{inset:17%;background:conic-gradient(#c9ccd0,#fafafa,#8a8e94,#f0f1f2,#a9adb2,#fafafa,#c9ccd0);box-shadow:0 .4cqw .8cqw rgba(0,0,0,.45)}
-.rfs .c2{inset:23%;background:radial-gradient(circle at 38% 32%,#fff,#e2e5e8 30%,#aeb3b9 70%,#868b92);box-shadow:inset 0 0 0 .2cqw rgba(0,0,0,.15)}
-.rfs:active .c1,.rfs:active .c2,.rfs.down .c1,.rfs.down .c2{transform:scale(.93)}
-.pd .rled.tf{position:absolute;transform:translate(-50%,-50%);width:5.2cqw;height:5.2cqw}
-.pd .rled.tf::after{inset:14%;border-radius:50%;background:radial-gradient(circle at 38% 30%,#fff 0 9%,#e4e8ee 24%,#a3abb6 62%,#5a626d);
-  box-shadow:0 0 0 .35cqw #c6cbd1,0 0 0 .6cqw #4a505a,0 .4cqw .6cqw .5cqw rgba(0,0,0,.35)}
-.pd .rled.tf.on::after{background:radial-gradient(circle at 40% 34%,#fff 0 14%,var(--c) 62%,color-mix(in srgb,var(--c) 70%,#000));
-  box-shadow:0 0 0 .35cqw #c6cbd1,0 0 0 .6cqw #4a505a,0 0 2.2cqw 1cqw color-mix(in srgb,var(--c) 75%,transparent)}
-#fxSel .rled.tf::after{inset:10%}
-#presetLeds .rled.tf{width:3.3cqw;height:3.3cqw}
-.pbtn{position:absolute;left:50%;top:84.5%;transform:translate(-50%,-50%);width:4.8cqw;height:4.8cqw;border-radius:50%;border:0;padding:0;cursor:pointer;
-  background:conic-gradient(#e8e8e8,#85888d,#e0e0e0,#6b6e73,#e8e8e8);box-shadow:0 .3cqw .6cqw rgba(0,0,0,.4)}
-.pbtn::after{content:"";position:absolute;inset:13%;border-radius:50%;background:radial-gradient(circle at 32% 28%,#4a4a4f,#0a0a0b 80%);transition:inset .06s}
-.pbtn.down::after{inset:18%}
-/* black knurled knob with brushed cone top */
-.rk.blk .base{inset:-5%;background:conic-gradient(#aab2bd,#5d6570,#c3cad3,#4f5761,#a2aab5,#5d6570,#aab2bd);opacity:.75;box-shadow:0 .6cqw 1.2cqw rgba(0,0,0,.5)}
-.rk.blk .sk{inset:0;background:#0b0b0d}
-.rk.blk .kn{inset:0;background:repeating-conic-gradient(#2a2b2e 0 3deg,#060607 3deg 7deg);
-  -webkit-mask:radial-gradient(closest-side,transparent 72%,#000 73% 99%,transparent 100%);mask:radial-gradient(closest-side,transparent 72%,#000 73% 99%,transparent 100%)}
-.rk.blk .face{inset:15%;box-shadow:0 0 0 .25cqw #000,0 0 .6cqw .2cqw rgba(0,0,0,.6);
-  background:radial-gradient(circle,transparent 55%,rgba(0,0,0,.45)),
-    conic-gradient(from 15deg,#18191b,#47494d 7%,#151618 18%,#3a3b3f 31%,#111214 45%,#424448 58%,#141517 71%,#36383b 85%,#18191b)}
-.rk.blk .pt{height:6%;margin-top:-3%}
-.rk.blk .pt::after{left:38%;right:32%;background:#fbfbf8}
+  background:linear-gradient(150deg,#f1f2ee,#b9b6ad 25%,#e7e5df 45%,#8e8b84 70%,#c9c6bf)}
+.rfs .hex2{inset:7%;border-radius:0;clip-path:polygon(25% 6.7%,75% 6.7%,100% 50%,75% 93.3%,25% 93.3%,0 50%);
+  background:linear-gradient(330deg,#ebe9e3,#a29f97 40%,#d9d6cf 65%,#7f7c75)}
+.rfs .c1{inset:17%;background:conic-gradient(from 200deg,#cfccc4,#f7f6f2,#8d8a83,#e9e7e1,#a6a39b,#f7f6f2,#cfccc4);box-shadow:0 .3cqw .6cqw rgba(0,0,0,.5)}
+.rfs .c2{inset:25%;background:radial-gradient(circle at 38% 32%,#6d6f73,#2a2b2e 45%,#121314 80%);box-shadow:inset 0 0 0 .25cqw rgba(0,0,0,.6),inset 0 .5cqw .8cqw rgba(255,255,255,.12)}
+.rfs:active .c1,.rfs:active .c2,.rfs.down .c1,.rfs.down .c2{transform:scale(.94)}
+/* clear 5 mm LEDs */
+.pd .rled.tf{position:absolute;transform:translate(-50%,-50%);width:4.6cqw;height:4.6cqw}
+.pd .rled.tf::after{inset:0;border-radius:50%;
+  background:radial-gradient(circle at 42% 36%,#fffef8 0 12%,#ece7da 30%,#c9c2b1 60%,#9a9384 78%,transparent 80%),radial-gradient(circle,#d8dbde 0 82%,#5b6068 84% 92%,transparent 94%);
+  box-shadow:0 .3cqw .5cqw rgba(0,0,0,.35)}
+.pd .rled.tf.on::after{background:radial-gradient(circle at 42% 36%,#fff 0 16%,var(--c) 55%,color-mix(in srgb,var(--c) 70%,#000) 78%,transparent 80%),radial-gradient(circle,#d8dbde 0 82%,#5b6068 84% 92%,transparent 94%);
+  box-shadow:0 0 2cqw .9cqw color-mix(in srgb,var(--c) 70%,transparent)}
+#fxSel .rled.tf{width:2.4cqw;height:2.4cqw;pointer-events:none}
+#fxSel .rled.tf::after{background:radial-gradient(circle at 42% 36%,#fffdf2 0 12%,#e3dcc6 35%,#a89f88 72%,transparent 75%),radial-gradient(circle,#59606b 0 88%,transparent 92%)}
+#fxSel .rled.tf.on::after{background:radial-gradient(circle at 42% 36%,#fff 0 18%,var(--c) 58%,transparent 75%),radial-gradient(circle,#59606b 0 88%,transparent 92%)}
+#presetLeds .rled.tf{width:3cqw;height:3cqw}
+.pbtn{position:absolute;left:50.2%;top:85%;transform:translate(-50%,-50%);width:4.4cqw;height:4.4cqw;border-radius:50%;border:0;padding:0;cursor:pointer;
+  background:radial-gradient(circle,#1a1b1d 0 62%,#3a3c40 66%,#121314 74%);box-shadow:0 .35cqw .6cqw rgba(0,0,0,.45)}
+.pbtn::after{content:"";position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle at 34% 28%,#55575c,#141516 55%,#050506);transition:inset .06s}
+.pbtn.down::after{inset:21%}
+/* black knob seen from above: fine knurled rim, dark cone top with a soft sheen, short white line */
+.rk.blk .sh{inset:2%;background:rgba(5,10,40,.6);transform:translate(5%,8%);filter:blur(.7cqw)}
+.rk.blk .sk{inset:0;background:#08080a}
+.rk.blk .kn{inset:0;background:repeating-conic-gradient(#2d2e31 0 2deg,#050506 2deg 5deg);
+  -webkit-mask:radial-gradient(closest-side,transparent 86%,#000 87% 99%,transparent 100%);mask:radial-gradient(closest-side,transparent 86%,#000 87% 99%,transparent 100%)}
+.rk.blk .face{inset:8%;box-shadow:0 0 0 .2cqw #000;
+  background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.16),transparent 45%),
+    conic-gradient(from 300deg,#1a1b1e,#4a4c51 12%,#202125 26%,#141518 45%,#2e3034 62%,#151619 80%,#1a1b1e)}
+.rk.blk .pt{height:7%;margin-top:-3.5%}
+.rk.blk .pt::after{left:52%;right:9%;background:#fbfbf6;box-shadow:0 0 .2cqw rgba(255,255,255,.5)}
 .desc{font-size:12.5px;color:var(--muted);margin-top:4px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{padding:4px 12px;font-size:13px}
@@ -194,25 +200,26 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin:20px 0}
   <div class="pedal pd" id="pedal">
     <svg class="tfterrain" id="terrain" viewBox="0 0 500 407" preserveAspectRatio="none" aria-hidden="true"></svg>
     <div class="tfnavy"></div>
-    <span class="tft s c" style="left:31%;top:3.4%">MIDI</span>
-    <span class="tft s c" style="left:67.4%;top:3.4%">9V–18V DC</span><span class="tft s c" style="left:83%;top:3.4%">EXP</span>
+    <span class="tft m c ink" style="left:23.8%;top:4.4%">IN</span><span class="tft xs c ink" style="left:31.3%;top:4.4%">MIDI</span>
+    <span class="tft m c ink" style="left:40.3%;top:4.4%">THRU</span>
+    <span class="tft xs c ink" style="left:67.4%;top:4.2%"><svg viewBox="0 0 40 12" style="width:3.6cqw;display:block;margin:0 auto .2cqw" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="6" r="4"/><circle cx="20" cy="6" r="4.2"/><circle cx="20" cy="6" r="1.3" fill="currentColor"/><circle cx="34" cy="6" r="4"/><path d="M10 6h5.8M24.2 6h5.8M4 6h4M32 6h4M34 4v4"/></svg>9v-18v DC</span><span class="tft m c ink" style="left:83.2%;top:4.4%">EXP</span>
     <div id="route" role="switch" aria-label="Routing: pre/post or normal"><span data-v="1">~PRE/POST</span><span data-v="0">NORMAL~</span><div id="routeT"></div></div>
     <div id="fxSel" role="listbox" aria-label="Effect" tabindex="0"></div>
-    <div class="knob" tabindex="0" data-k="rate" aria-label="RATE" style="left:39.4%;top:15.2%"><div class="kv"></div><span class="bub"></span><b>RATE</b></div><div class="knob" tabindex="0" data-k="depth" aria-label="DEPTH" style="left:61.4%;top:15.2%"><div class="kv"></div><span class="bub"></span><b>DEPTH</b></div><div class="knob" tabindex="0" data-k="blend" aria-label="BLEND" style="left:83%;top:15.2%"><div class="kv"></div><span class="bub"></span><b>BLEND</b></div>
-    <div class="knob" tabindex="0" data-k="variable" aria-label="VARIABLE" style="left:49.8%;top:33%"><div class="kv"></div><span class="bub"></span><b>VARIABLE</b></div><div class="knob" tabindex="0" data-k="volume" aria-label="VOLUME" style="left:71.8%;top:33%"><div class="kv"></div><span class="bub"></span><b>VOLUME</b></div>
-    <span class="tft s l body" style="left:1.4%;top:43.4%">STEREO<br>RIGHT OUT</span><span class="tft s l body" style="left:1.4%;top:49%">POST OUT</span>
-    <span class="tft s l body" style="left:4.4%;top:64.6%">MONO<br>LEFT OUT</span><span class="tft s l body" style="left:4.4%;top:70%">PRE OUT</span>
-    <span class="tft s r body" style="left:98.6%;top:43.4%">STEREO<br>RIGHT IN</span><span class="tft s r body" style="left:98.6%;top:49%">POST IN</span>
-    <span class="tft s r body" style="left:95.6%;top:64.6%">MONO<br>LEFT IN</span><span class="tft s r body" style="left:95.6%;top:70%">PRE IN</span>
+    <div class="knob" tabindex="0" data-k="rate" aria-label="RATE" style="left:39.2%;top:15.7%"><div class="kv"></div><span class="bub"></span><b>RATE</b></div><div class="knob" tabindex="0" data-k="depth" aria-label="DEPTH" style="left:61.4%;top:15.7%"><div class="kv"></div><span class="bub"></span><b>DEPTH</b></div><div class="knob" tabindex="0" data-k="blend" aria-label="BLEND" style="left:83.5%;top:15.5%"><div class="kv"></div><span class="bub"></span><b>BLEND</b></div>
+    <div class="knob" tabindex="0" data-k="variable" aria-label="VARIABLE" style="left:50.1%;top:33%"><div class="kv"></div><span class="bub"></span><b>VARIABLE</b></div><div class="knob" tabindex="0" data-k="volume" aria-label="VOLUME" style="left:72.3%;top:33%"><div class="kv"></div><span class="bub"></span><b>VOLUME</b></div>
+    <span class="tft s l ink" style="left:.9%;top:45.2%">STEREO<br>RIGHT OUT</span><span class="tft s l ink" style="left:.9%;top:49.6%">POST OUT</span>
+    <span class="tft s l ink" style="left:.9%;top:66.8%">MONO<br>LEFT OUT</span><span class="tft s l ink" style="left:.9%;top:71.7%">PRE OUT</span>
+    <span class="tft s r ink" style="left:99.1%;top:45.2%">STEREO<br>RIGHT IN</span><span class="tft s r ink" style="left:99.1%;top:49.6%">POST IN</span>
+    <span class="tft s r ink" style="left:99.1%;top:66.8%">MONO<br>LEFT IN</span><span class="tft s r ink" style="left:99.1%;top:71.7%">PRE IN</span>
     <div class="tfname" id="fxName"></div>
     <div class="tfsub" id="tempoTxt"></div>
     <div id="presetLeds"></div>
     <button class="pbtn" id="btnPreset" title="Tap: next preset · hold: store"></button>
-    <span class="tft s c body" style="left:50%;top:91.6%">PRESET / SAVE</span>
-    <button class="rfs" id="fsOn" title="Bypass" style="left:14.8%;top:84.5%"><i class="sh"></i><i class="hex"></i><i class="hex2"></i><i class="c1"></i><i class="c2"></i></button>
-    <div class="rled tf" id="ledOn" style="left:26.2%;top:84%"></div><span class="tft m c body" style="left:26.2%;top:91.6%">BYPASS</span>
-    <button class="rfs" id="fsTap" title="Tap tempo" style="left:85.2%;top:84.5%"><i class="sh"></i><i class="hex"></i><i class="hex2"></i><i class="c1"></i><i class="c2"></i></button>
-    <div class="rled tf" id="ledTap" style="left:73.8%;top:84%"></div><span class="tft m c body" style="left:73.8%;top:91.6%">TAP TEMPO</span>
+    <span class="tft s c ink" style="left:50.2%;top:92%">PRESET / SAVE</span>
+    <button class="rfs" id="fsOn" title="Bypass" style="left:15%;top:85%"><i class="sh"></i><i class="hex"></i><i class="hex2"></i><i class="c1"></i><i class="c2"></i></button>
+    <div class="rled tf" id="ledOn" style="left:26.2%;top:84.6%"></div><span class="tft m c ink" style="left:26.2%;top:92.4%">BYPASS</span>
+    <button class="rfs" id="fsTap" title="Tap tempo" style="left:85.3%;top:85%"><i class="sh"></i><i class="hex"></i><i class="hex2"></i><i class="c1"></i><i class="c2"></i></button>
+    <div class="rled tf" id="ledTap" style="left:73.5%;top:84.6%"></div><span class="tft m c ink" style="left:73.5%;top:92.4%">TAP TEMPO</span>
   </div>
 
   <div class="card" style="margin-top:14px">
@@ -276,7 +283,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin:20px 0}
 
 <script>
 'use strict';
-const VERSION = '1.2.0';
+const VERSION = '1.2.1';
 const $ = id => document.getElementById(id);
 /* ---------------------------------------------------------------- pedal model */
 const CC = { BYPASS: 1, PROGRAM: 2, RATE: 3, DEPTH: 4, VARIABLE: 5, BLEND: 6, VOLUME: 7, PHASER_FB: 8, ROTARY: 9, SUB: 11,
@@ -414,7 +421,7 @@ const ART = {
   knob(v, black, angle) {
     const a = angle ?? 120 + 300 * v / 127;
     return black
-      ? `<div class="rk blk"><i class="sh"></i><i class="base"></i><i class="sk"></i><i class="kn"></i><i class="face"></i><i class="pt" style="transform:rotate(${a.toFixed(1)}deg)"></i></div>`
+      ? `<div class="rk blk"><i class="sh"></i><i class="sk"></i><i class="kn"></i><i class="face"></i><i class="pt" style="transform:rotate(${a.toFixed(1)}deg)"></i></div>`
       : `<div class="rk"><i class="sh"></i><i class="sk"></i><i class="kn"></i><i class="pt" style="transform:rotate(${a.toFixed(1)}deg)"></i><i class="cap"></i></div>`;
   },
   fsInner: '<i class="sh"></i><i class="ring nut"></i><i class="well"></i><i class="c1"></i><i class="c2"></i>',
@@ -466,15 +473,16 @@ const _GRAIN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 const LED = { red: '#ff3b30', blue: '#3d8bff', green: '#34d058', purple: '#b45cff', yellow: '#ffd43b' };
 const fxAngle = i => 120 + 30 * i;   // LED i of the effect ring, clockwise from the right
 function buildSelector() {
-  // Like the pedal: a large knob ringed closely by eleven clear LEDs, the names just outside them.
-  const el = $('fxSel'), S = el.clientWidth, c = S / 2, ledR = S * 0.335, textR = S * 0.395, kr = S * 0.235;
+  // Measured from the pedal: knob Ø 13.2, LED ring radius 9.3, names about 1.6 outside the LEDs (all in % of the width).
+  const el = $('fxSel'), S = el.clientWidth, u = S / 30, c = S / 2, ledR = 9.3 * u, textR = 10.9 * u, kr = 6.6 * u;
   let h = `<div style="position:absolute;left:${c - kr}px;top:${c - kr}px;width:${2 * kr}px;height:${2 * kr}px">${ART.knob(0, true, fxAngle(sound.program))}</div>`;
   FX.forEach((f, i) => {
     const r = fxAngle(i) * Math.PI / 180, ca = Math.cos(r), sa = Math.sin(r), on = i === sound.program;
     h += `<div class="rled tf ${on ? 'on' : ''}" style="left:${c + ca * ledR}px;top:${c + sa * ledR}px;--c:${LED.blue}"></div>`;
     const ax = c + ca * textR, ay = c + sa * textR;
-    const tx = Math.abs(ca) <= 0.25 ? 'translate(-50%,-75%)' : ca < 0 ? 'translate(-100%,-50%)' : 'translate(0,-50%)';
-    h += `<span class="lt ${on ? 'on' : ''}" style="left:${ax}px;top:${ay}px;transform:${tx}">${f[1]}</span>`;
+    const tx = Math.abs(ca) <= 0.25 ? 'translate(-50%,-85%)' : ca < 0 ? 'translate(-100%,-50%)' : 'translate(0,-50%)';
+    // RTRY sits up in the light top band, so it is printed dark like the other labels there
+    h += `<span class="lt ${on ? 'on' : ''} ${i === ROTARY ? 'ink' : ''}" style="left:${ax}px;top:${ay}px;transform:${tx}">${f[1]}</span>`;
   });
   el.innerHTML = h;
   el.setAttribute('aria-valuetext', FX[sound.program][0]);
@@ -497,23 +505,29 @@ function wireSelector() {
     if (d) { e.preventDefault(); setVal(CC.PROGRAM, (sound.program + d + FX.length) % FX.length); }
   });
 }
-/** The wire-frame mountains and grid floor printed on the pedal's lower half (drawn once, in pedal units 500 × 407). */
+/** The wire-frame mountain range and grid floor printed on the lower half (pedal units, 500 × 407). */
 function drawTerrain() {
   const sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   const g = (x, m, w) => Math.exp(-(((x - m) / w) ** 2));
-  const hgt = (x, z) => {
-    const ridge = 1.0 * g(x, 0.3, 2.1) + 0.8 * g(x, -3.4, 1.5) + 0.7 * g(x, 3.9, 1.7) + 0.5 * g(x, -7.2, 2.0) + 0.55 * g(x, 7.6, 2.0);
-    const rough = 0.18 * Math.sin(3.1 * x + 1.7 * z) * Math.sin(2.3 * z + 0.4 * x) + 0.08 * Math.sin(7.3 * x - 2.1 * z);
-    return sm(4.6, 7.6, z) * 1.7 * (ridge * (0.85 + rough) + 0.1);
-  };
-  const HOR = 232, F = 250, CAM = 175;               // horizon y, focal length, camera height × focal length
-  const P = (x, z) => [250 + x * F / z, HOR + (CAM - hgt(x, z) * F) / z];
-  const zs = Array.from({ length: 22 }, (_, i) => Math.pow(9.5, i / 21));
+  const HOR = 236, CAM = 171, VX = 248;   // horizon, camera height, vanishing point x
   const line = pts => 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L');
-  let d = '';
-  for (const z of zs) { const pts = []; for (let x = -12; x <= 12.001; x += 0.3) pts.push(P(x, z)); d += line(pts); }
-  for (let x = -12; x <= 12.001; x += 0.6) d += line(zs.map(z => P(x, z)));
-  $('terrain').innerHTML = `<path d="${d}" fill="none" stroke="#3e5296" stroke-opacity=".5" stroke-width=".55" vector-effect="non-scaling-stroke"/>`;
+  let floor = '', mtn = '';
+  // flat floor: lines across that get closer towards the horizon, and lines running to the vanishing point
+  for (let i = 0; i < 15; i++) { const z = Math.pow(13, i / 14), y = HOR + CAM / z; floor += `M0 ${y.toFixed(1)}H500`; }
+  for (let x = -600; x <= 1100; x += 27) floor += `M${x} 407L${(VX + (x - VX) * (CAM / 13) / CAM).toFixed(1)} ${(HOR + CAM / 13).toFixed(1)}`;
+  // mountains: height in units as seen at depth 18, peaks where the photo has them (tallest just left of centre)
+  const hp = (x, z) => {
+    const ridge = 34 * g(x, -1.1, 3.0) + 24 * g(x, 1.9, 2.0) + 24 * g(x, -5.5, 2.6) + 20 * g(x, -10.5, 2.8) + 17 * g(x, -16, 3)
+      + 27 * g(x, 7.5, 2.6) + 21 * g(x, 12.5, 2.6) + 15 * g(x, 17.5, 3) + 9 * g(x, 21, 3);
+    const rough = 1 + 0.16 * Math.sin(2.1 * x + 0.9 * z) * Math.cos(1.7 * z - 0.6 * x) + 0.07 * Math.sin(4.3 * x - 1.3 * z);
+    return sm(13, 17, z) * (1 - 0.35 * sm(21, 27, z)) * ridge * rough;
+  };
+  const P = (x, z) => [VX + x * 250 / z, HOR + (CAM - hp(x, z) * 18) / z];
+  const zs = Array.from({ length: 16 }, (_, i) => 13 + i * 0.95);
+  for (const z of zs) { const pts = []; for (let x = -24; x <= 24.001; x += 0.45) pts.push(P(x, z)); mtn += line(pts); }
+  for (let x = -24; x <= 24.001; x += 0.9) mtn += line(zs.map(z => P(x, z)));
+  $('terrain').innerHTML = `<g fill="none" stroke="#2f5fa6" vector-effect="non-scaling-stroke">`
+    + `<path d="${floor}" stroke-opacity=".5" stroke-width=".7"/><path d="${mtn}" stroke-opacity=".62" stroke-width=".55"/></g>`;
 }
 let tappedBpm = null, beatTimer = null, beatBpm = undefined;
 function tapLed() {
@@ -628,18 +642,18 @@ function render() {
   const fx = FX[sound.program];
   buildSelector();
   $('fxName').textContent = fx[0].toUpperCase();
-  $('fxName').style.fontSize = fx[0].length > 10 ? '5.2cqw' : '';
+  $('fxName').style.fontSize = fx[0].length > 12 ? '4.6cqw' : fx[0].length > 8 ? '5.4cqw' : '';
   document.querySelectorAll('#pedal .knob').forEach(el => {
     const [li, key] = KNOBS.find(k => k[1] === el.dataset.k), v = sound[key];
     el.querySelector('.kv').innerHTML = ART.knob(v, true);
     el.querySelector('.bub').textContent = key === 'volume' ? db(v) : key === 'blend' ? blendTxt(fx[6], v) : `${fx[li]} ${pct(v)}%`;
   });
-  { const w = $('pedal').clientWidth * 0.085; $('routeT').innerHTML = ART.toggle2(sound.prePost, w, w * 0.62); }
+  { const w = $('pedal').clientWidth * 0.075; $('routeT').innerHTML = ART.toggle2(sound.prePost, w, w * 0.62); }
   $('route').querySelectorAll('span').forEach(x => x.classList.toggle('on', +x.dataset.v === (sound.prePost ? 1 : 0)));
   const pre = sound.prePost && sound.program < 5, ed = isEdited();
   const bc = !engaged ? LED.red : ed ? (pre ? LED.yellow : LED.purple) : pre ? LED.green : LED.blue;
   $('ledOn').style.setProperty('--c', bc); $('ledOn').classList.toggle('on', engaged || ed);
-  $('presetLeds').innerHTML = [0, 1, 2, 3].map(i => `<div class="rled tf ${cur % 4 === i ? 'on' : ''}" style="left:${42.2 + 5.2 * i}%;top:78%;--c:${((cur / 4) | 0) % 2 ? LED.green : LED.blue}"></div>`).join('');
+  $('presetLeds').innerHTML = [0, 1, 2, 3].map(i => `<div class="rled tf ${cur % 4 === i ? 'on' : ''}" style="left:${[43.3, 47.8, 52.2, 56.5][i]}%;top:78.7%;--c:${((cur / 4) | 0) % 2 ? LED.green : LED.blue}"></div>`).join('');
   const bpmNow = sound.tempoMs ? Math.round(60000 / sound.tempoMs) : tappedBpm;
   $('tempoTxt').textContent = (sound.prePost ? (sound.program < 5 ? 'pre/post · pre' : 'pre/post · post') : 'normal · stereo')
     + (bpmNow ? ` · ${bpmNow} bpm` : '') + (sound.program === ROTARY ? (sound.rotarySlow ? ' · slow' : ' · fast') : '');
