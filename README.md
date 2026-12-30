@@ -18,9 +18,10 @@ Sister to [Iridium Control](https://github.com/jonsolberg/strymoniridiumcontrol)
 
 ## What you need
 
-- Terraform firmware from October 2023 or newer. Older firmware only reacts to Program Change and tap tempo. Hold
-  BYPASS while powering on to check the version.
-- A USB MIDI interface connected to the pedal's TRS jack (Type A, use the 5-pin adapter that came with the pedal)
+- Terraform firmware from October 2023 or newer. Older firmware only reacts to Program Change and tap tempo. To
+  check, hold BYPASS while powering on: the LED turns red if you have the latest firmware.
+- A USB MIDI interface connected to the pedal's MIDI IN, a 3.5 mm TRS mini jack, through a TRS-to-5-pin MIDI adapter.
+  Wampler doesn't say whether it is Type A or Type B.
 - Chrome, Edge or Opera on a computer, or Chrome on Android with a USB OTG adapter
 
 The Terraform only receives MIDI, so the editor can't read the pedal's knobs; it shows what it last sent.
